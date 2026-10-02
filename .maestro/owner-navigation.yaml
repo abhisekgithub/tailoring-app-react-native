@@ -1,0 +1,13 @@
+appId: com.malakar.tailor
+---
+- runFlow: login.yaml
+- tapOn: "Orders"
+- assertVisible: "Orders"
+- tapOn: "Users"
+- assertVisible: "Users"
+- tapOn: "Workflows"
+- assertVisible: "Workflows"
+- tapOn: "Invoices"
+- assertVisible: "Invoices"
+- tapOn: "Logout"
+- assertVisible: "Malakar Tailor"

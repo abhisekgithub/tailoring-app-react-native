@@ -1,0 +1,16 @@
+appId: com.malakar.tailor
+---
+- launchApp
+- assertVisible: "Malakar Tailor"
+- tapOn:
+    id: "login-email"
+- inputText: "owner@example.com"
+- tapOn:
+    id: "login-password"
+- inputText: "password"
+- tapOn:
+    id: "login-submit"
+- extendedWaitUntil:
+    visible:
+      text: "Dashboard"
+    timeout: 15000

@@ -2,12 +2,18 @@
 
 # dependencies
 node_modules/
+node_modules1/
 
 # Expo
 .expo/
 dist/
 web-build/
 expo-env.d.ts
+
+# env / secrets
+.env
+.env.*
+!.env.example
 
 # Native
 .kotlin/

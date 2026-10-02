@@ -1,0 +1,33 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+
+  <!-- Background -->
+  <rect width="512" height="512" rx="100" fill="#1E293B"/>
+
+  <!-- Needle -->
+  <line x1="160" y1="120" x2="350" y2="380" stroke="#FACC15" stroke-width="8"/>
+
+  <!-- Needle eye -->
+  <circle cx="160" cy="120" r="6" fill="#FACC15"/>
+
+  <!-- Thread forming M -->
+  <path d="M140 300 Q200 180 260 300 T380 300"
+        stroke="#38BDF8"
+        stroke-width="6"
+        fill="none"
+        stroke-dasharray="10 6"/>
+
+  <!-- Scissors icon -->
+  <circle cx="360" cy="160" r="20" stroke="#F87171" stroke-width="6" fill="none"/>
+  <line x1="350" y1="150" x2="380" y2="180" stroke="#F87171" stroke-width="4"/>
+  <line x1="380" y1="150" x2="350" y2="180" stroke="#F87171" stroke-width="4"/>
+
+  <!-- Text -->
+  <text x="256" y="460"
+        font-size="42"
+        fill="#ffffff"
+        text-anchor="middle"
+        font-family="Arial, sans-serif">
+    Malakar Tailor
+  </text>
+
+</svg>

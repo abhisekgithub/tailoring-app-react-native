@@ -1,0 +1,9 @@
+appId: com.malakar.tailor
+---
+- runFlow: login.yaml
+- tapOn: "Products"
+- assertVisible:
+    id: "product-list"
+- tapOn:
+    id: "add-product"
+- assertVisible: "Add Product"
