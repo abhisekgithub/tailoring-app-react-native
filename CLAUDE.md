@@ -8,6 +8,9 @@ Malakar Tailor — an Expo/React Native app for a tailoring business, with role-
 apps for owners/admins (`src/modules/OwnerApp.tsx`) and workers (`src/modules/WorkerApp.tsx`).
 A customer-facing role exists in the data model but is stubbed out (not implemented in v1).
 
+The backend API is a separate Java project at `C:\code\JAVA\tailoring`; check it for
+endpoint contracts and response envelopes rather than inferring them from client code.
+
 ## Commands
 
 ```bash
@@ -27,7 +30,17 @@ npm run e2e:maestro         # maestro test .maestro (requires a running app/simu
 Run a single test file: `npm test -- __tests__/orderService.test.ts`
 Run tests matching a name: `npm test -- -t "some test name"`
 
-CI (`.github/workflows/ci.yml`) runs `lint`, `typecheck`, and `test:coverage` on every push/PR to `main`/`master`.
+CI (`.github/workflows/ci.yml`, Node 20) runs `lint`, `typecheck`, and `test:coverage` on pushes to
+`main`/`master` and on every pull request.
+
+`package.json` sets `"type": "module"`, so Node-loaded config files must stay `.cjs`
+(`jest.config.cjs`, `.eslintrc.cjs`), and `npm test` invokes Jest through
+`node --experimental-vm-modules` rather than the plain `jest` binary.
+
+Local setup: copy `.env.example` to `.env` (`EXPO_PUBLIC_API_BASE_URL`,
+`EXPO_PUBLIC_BASE_IMAGE_URL`, `EXPO_PUBLIC_GOOGLE_MAPS_API_KEY`, `EXPO_PUBLIC_SENTRY_DSN`).
+These are embedded in the client binary, so they're public, not secret. EAS build profiles
+(`development` with dev client, `preview`, `production`) are in `eas.json`.
 
 ## Architecture
 
@@ -45,7 +58,9 @@ of truth for `isAuthenticated`/`user`/`jwtToken`. On mount it loads the JWT from
 migration path off a legacy plaintext-JWT `AsyncStorage` key (`LEGACY_USER_KEY`).
 `login()`/`logout()` also push the token into the axios client via
 `setAuthToken`/`setLogoutHandler` (`src/core/client/client.ts`) so the HTTP layer
-and the React context stay in sync outside of props.
+and the React context stay in sync outside of props. The actual credential call
+(`POST auth/login`) lives in `src/auth/auth-lib.tsx`, used by `LoginScreen`, and
+accepts both the enveloped (`{ data: { jwtToken } }`) and bare response shapes.
 
 **API client** (`src/core/client/client.ts`): a single axios instance
 (`APP_CONFIG.apiBaseUrl` from `const/appConfig.tsx`). The response interceptor
